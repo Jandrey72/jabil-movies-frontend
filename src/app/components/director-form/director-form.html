@@ -1,0 +1,21 @@
+<div class="marquee">
+  <h1 class="display">{{ isEditMode ? 'Editar Director' : 'Nuevo Director' }}</h1>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="ticket movie-form">
+  <label for="name">Nombre</label>
+  <input id="name" type="text" formControlName="name">
+
+  <label for="age">Edad</label>
+  <input id="age" type="number" formControlName="age">
+
+  <label for="active">
+    <input id="active" type="checkbox" formControlName="active" style="width: auto; margin-right: 0.5rem;">
+    Activo
+  </label>
+
+  <div class="ticket-actions">
+    <button class="btn" type="submit" [disabled]="form.invalid">Guardar</button>
+    <button class="btn btn--ghost" type="button" (click)="cancel()">Cancelar</button>
+  </div>
+</form>

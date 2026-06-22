@@ -1,0 +1,27 @@
+<div class="marquee">
+  <h1 class="display">{{ isEditMode ? 'Editar Película' : 'Nueva Película' }}</h1>
+</div>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="ticket movie-form">
+  <label for="name">Nombre</label>
+  <input id="name" type="text" formControlName="name">
+
+  <label for="gender">Género</label>
+  <input id="gender" type="text" formControlName="gender">
+
+  <label for="duration">Duración (HH:mm:ss)</label>
+  <input id="duration" type="text" formControlName="duration" placeholder="02:30:00">
+
+  <label for="director">Director</label>
+  <select id="director" formControlName="fkDirector">
+    <option [ngValue]="null">Sin asignar</option>
+    <option *ngFor="let director of directors" [ngValue]="director.pkDirector">
+      {{ director.name }}
+    </option>
+  </select>
+
+  <div class="ticket-actions">
+    <button class="btn" type="submit" [disabled]="form.invalid">Guardar</button>
+    <button class="btn btn--ghost" type="button" (click)="cancel()">Cancelar</button>
+  </div>
+</form>

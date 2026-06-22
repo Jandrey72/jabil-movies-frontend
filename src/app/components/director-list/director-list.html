@@ -1,0 +1,22 @@
+<div class="marquee">
+  <h1 class="display">Directores</h1>
+</div>
+
+<div class="toolbar">
+  <a class="btn" routerLink="/directores/crear">+ Nuevo director</a>
+  <a class="btn btn--ghost" routerLink="/">Ver películas</a>
+</div>
+
+<div class="movie-grid">
+  <div class="ticket" *ngFor="let director of directors()">
+    <h3 class="display">{{ director.name }}</h3>
+    <p class="mono">Edad: {{ director.age ?? 'N/A' }}</p>
+    <p class="mono">Activo: {{ director.active ? 'Sí' : 'No' }}</p>
+    <div class="ticket-actions">
+      <a class="btn btn--ghost" [routerLink]="['/directores/editar', director.pkDirector]">Editar</a>
+      <button class="btn btn--danger" (click)="deleteDirector(director.pkDirector)">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<p *ngIf="directors().length === 0" class="mono">No hay directores registrados.</p>

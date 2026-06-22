@@ -1,1 +1,162 @@
-/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --bg-deep: #14121f;
+  --bg-panel: #1f1b2e;
+  --bg-panel-light: #2a2440;
+  --accent-magenta: #ff2e7e;
+  --accent-gold: #ffc73c;
+  --accent-cyan: #3fe1d0;
+  --text-cream: #f3ecd9;
+  --text-muted: #a89cc8;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-deep);
+  color: var(--text-cream);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 46, 126, 0.07), transparent 40%),
+    radial-gradient(circle at 80% 0%, rgba(63, 225, 208, 0.07), transparent 40%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.mono, .data, input, select {
+  font-family: var(--font-mono);
+}
+
+a { color: var(--accent-cyan); }
+
+::selection {
+  background: var(--accent-magenta);
+  color: var(--bg-deep);
+}
+
+/* Header con borde de luces de marquesina animado */
+.marquee {
+  position: relative;
+  padding: 1.5rem 2rem 1.75rem;
+  background: var(--bg-panel);
+  border-radius: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--accent-gold) 0 10px,
+    transparent 10px 24px
+  );
+  background-size: 48px 4px;
+  background-repeat: repeat-x;
+  background-position: 0 bottom;
+  animation: chase 1s linear infinite;
+}
+
+@keyframes chase {
+  from { background-position: 0 bottom; }
+  to { background-position: 48px bottom; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; }
+}
+
+/* Botones tipo "ficha" beliseada, con sombra de presión */
+.btn {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  font-size: 1rem;
+  padding: 0.55rem 1.4rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--bg-deep);
+  background: var(--accent-gold);
+  box-shadow: 0 4px 0 #b8860b, 0 6px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #b8860b, 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.btn--danger {
+  background: var(--accent-magenta);
+  box-shadow: 0 4px 0 #b8004a, 0 6px 10px rgba(0, 0, 0, 0.4);
+}
+.btn--danger:active {
+  box-shadow: 0 1px 0 #b8004a, 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-cream);
+  border: 2px solid var(--accent-cyan);
+  box-shadow: none;
+  padding: calc(0.55rem - 2px) calc(1.4rem - 2px);
+}
+.btn--ghost:active { transform: none; }
+
+/* Ticket-stub: la tarjeta firma para cada película/director */
+.ticket {
+  position: relative;
+  background: var(--bg-panel);
+  border-radius: 10px;
+  padding: 1.25rem 1.25rem 1.25rem 1.6rem;
+  border-left: 3px dashed var(--accent-cyan);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.ticket::before,
+.ticket::after {
+  content: '';
+  position: absolute;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  background: var(--bg-deep);
+  border-radius: 50%;
+}
+.ticket::before { top: -7px; }
+.ticket::after { bottom: -7px; }
+
+/* Inputs de formulario estilo "ventanilla de boletos" */
+input, select {
+  background: var(--bg-panel-light);
+  border: 1px solid var(--text-muted);
+  color: var(--text-cream);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+}
+
+label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}

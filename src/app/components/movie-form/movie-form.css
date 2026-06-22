@@ -1,0 +1,12 @@
+.movie-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 420px;
+  margin-top: 1.5rem;
+}
+
+.movie-form input,
+.movie-form select {
+  margin-bottom: 0.8rem;
+} 

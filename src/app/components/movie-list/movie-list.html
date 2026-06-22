@@ -1,0 +1,23 @@
+<div class="marquee">
+  <h1 class="display">Cartelera</h1>
+</div>
+
+<div class="toolbar">
+  <a class="btn" routerLink="/crear">+ Nueva película</a>
+  <a class="btn btn--ghost" routerLink="/directores">Ver directores</a>
+</div>
+
+<div class="movie-grid">
+  <div class="ticket" *ngFor="let movie of movies()">
+    <h3 class="display">{{ movie.name }}</h3>
+    <p class="mono">{{ movie.gender || 'Sin género' }}</p>
+    <p class="mono">Duración: {{ movie.duration || 'N/A' }}</p>
+    <p class="mono">Director: {{ movie.director?.name || 'Sin asignar' }}</p>
+    <div class="ticket-actions">
+      <a class="btn btn--ghost" [routerLink]="['/editar', movie.pkMovies]">Editar</a>
+      <button class="btn btn--danger" (click)="deleteMovie(movie.pkMovies)">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<p *ngIf="movies().length === 0" class="mono">No hay películas registradas.</p>
