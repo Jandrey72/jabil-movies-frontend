@@ -1,0 +1,89 @@
+# JabilMoviesAPI - Manual de Ejecución
+
+Proyecto full-stack de gestión de películas. Backend en ASP.NET Core Web API + Entity Framework Core + MySQL. Frontend en Angular.
+
+## Requisitos previos
+
+- **.NET SDK** 10.0.102 o superior
+- **Node.js** con npm (incluye Angular CLI vía `npm install -g @angular/cli` si no lo tienes)
+- **MySQL Server** corriendo en `localhost:3306` (por ejemplo, vía XAMPP)
+
+## 1. Configurar la base de datos
+
+1. Abre tu gestor de MySQL (Workbench, phpMyAdmin, o línea de comandos).
+2. Ejecuta el script `MoviesDB_script.sql` incluido en este proyecto. Esto crea la base de datos `MoviesDB` con las tablas `Director` y `Movies`.
+
+Desde línea de comandos, alternativamente:
+
+```
+mysql -u root -p < MoviesDB_script.sql
+```
+
+## 2. Levantar el backend (API)
+
+1. Abre una terminal y ve a la carpeta del proyecto:
+
+   ```
+   cd C:\Users\pjoan\JabilMoviesAPI
+   ```
+
+2. Verifica que `appsettings.json` tenga la cadena de conexión correcta (usuario y contraseña de tu MySQL local):
+
+   ```json
+   "DefaultConnection": "Server=localhost;Port=3306;Database=MoviesDB;User=root;Password=;"
+   ```
+
+3. Restaura los paquetes y corre el proyecto:
+
+   ```
+   dotnet restore
+   dotnet run
+   ```
+
+4. La API debe quedar disponible en `http://localhost:5042`. Verifica que funcione abriendo Swagger:
+
+   ```
+   http://localhost:5042/swagger/index.html
+   ```
+
+## 3. Levantar el frontend (Angular)
+
+1. Abre **otra** terminal (deja la del backend corriendo) y ve a la carpeta del frontend:
+
+   ```
+   cd C:\Users\pjoan\jabil-movies-frontend
+   ```
+
+2. Instala las dependencias:
+
+   ```
+   npm install
+   ```
+
+3. Si PowerShell bloquea la ejecución de scripts (`No se puede cargar el archivo ng.ps1...`), corre una sola vez:
+
+   ```
+   Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+   ```
+
+4. Levanta el servidor de desarrollo:
+
+   ```
+   ng serve
+   ```
+
+5. Abre el navegador en:
+
+   ```
+   http://localhost:4200
+   ```
+
+## Resultado esperado
+
+Con ambos servidores corriendo (backend en `5042`, frontend en `4200`), la pantalla principal muestra la cartelera de películas con opciones para crear, editar y eliminar registros, incluyendo su director asignado.
+
+## Estructura del proyecto
+
+- `JabilMoviesAPI/` — Backend (ASP.NET Core Web API, Entity Framework Core, MySQL)
+- `jabil-movies-frontend/` — Frontend (Angular)
+- `MoviesDB_script.sql` — Script de creación de base de datos
